@@ -1,0 +1,114 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="VTIZEN AUDIO — Không gian thưởng thức truyện audio cao cấp.">
+  <title>VTIZEN AUDIO — Premium Audio Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="VTIZEN AUDIO trang chủ">
+      <span class="brand-mark">V<span>T</span></span>
+      <span class="brand-name">VTIZEN <b>AUDIO</b><small>THE ART OF LISTENING</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Điều hướng">
+      <a href="#home" class="nav-link active">Trang chủ</a>
+      <a href="#catalog" class="nav-link">Khám phá</a>
+      <a href="#categories" class="nav-link">Danh mục</a>
+      <a href="#membership" class="nav-link">Hội viên</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="searchOpen" aria-label="Tìm kiếm">⌕</button>
+      <button class="profile-button" id="accountOpen"><span class="profile-dot"></span><span id="accountLabel">Tài khoản</span></button>
+      <button class="menu-button" id="menuButton" aria-label="Mở menu"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A PREMIUM AUDIO EXPERIENCE</div>
+        <h1>Mỗi câu chuyện<br>là một <em>thế giới.</em></h1>
+        <p class="hero-description">Tạm gác nhịp sống vội vàng. Đắm mình trong những câu chuyện được kể bằng âm thanh.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#catalog">Khám phá thư viện <span>↗</span></a>
+          <button class="button button-quiet" id="howItWorks">Trải nghiệm <span class="play-small">▶</span></button>
+        </div>
+        <div class="hero-footnote"><span class="pulse"></span> YOUR NEXT LISTENING JOURNEY STARTS HERE</div>
+      </div>
+      <div class="hero-art" aria-label="Minh họa không gian âm thanh">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="sound-core"><div class="core-inner"><span>VT</span><small>AUDIO</small></div></div>
+        <div class="sound-wave wave-one"></div><div class="sound-wave wave-two"></div>
+        <div class="floating-note note-a">♫</div><div class="floating-note note-b">♪</div>
+        <div class="art-caption"><span>01 / IMMERSIVE</span><span>LISTEN BEYOND</span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip section-wrap">
+      <div><strong>01</strong><span>Một không gian<br>nghe riêng tư</span></div>
+      <div><strong>∞</strong><span>Những thế giới<br>đang chờ khám phá</span></div>
+      <div><strong>HD</strong><span>Trải nghiệm<br>âm thanh rõ nét</span></div>
+      <div class="stats-note">CURATED FOR<br>YOUR IMAGINATION</div>
+    </section>
+
+    <section class="section-wrap content-section" id="catalog">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE LIBRARY</div><h2>Khám phá <em>thư viện</em></h2><p class="section-sub">Tìm câu chuyện phù hợp với khoảnh khắc của bạn.</p></div>
+        <div class="catalog-tools"><label class="search-field"><span>⌕</span><input id="catalogSearch" placeholder="Tìm tên truyện..." autocomplete="off"></label><select id="sortSelect" aria-label="Sắp xếp"><option value="newest">Mới cập nhật</option><option value="title">Tên A–Z</option></select></div>
+      </div>
+      <div class="filter-row" id="categoryFilters"><button class="filter-chip selected" data-filter="all">Tất cả</button></div>
+      <div class="empty-library" id="emptyLibrary">
+        <div class="empty-emblem">VT</div><span class="eyebrow">A QUIET SPACE FOR STORIES</span>
+        <h3>Thư viện đang chờ<br><em>câu chuyện đầu tiên.</em></h3>
+        <p>Nội dung sẽ xuất hiện tại đây khi quản trị viên thêm truyện vào hệ thống.</p>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-inner"><span class="quote-mark">“</span><p>Âm thanh mở ra cánh cửa.<br><em>Trí tưởng tượng đưa ta đi xa hơn.</em></p><span class="quote-credit">VTIZEN AUDIO — LISTEN BEYOND</span></div>
+    </section>
+
+    <section class="section-wrap content-section categories-section" id="categories">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR MOOD</div><h2>Chọn một <em>thế giới</em></h2><p class="section-sub">Mỗi thể loại mang đến một sắc thái riêng.</p></div></div>
+      <div class="category-grid" id="categoryGrid">
+        <div class="category-empty"><span>01</span><b>Danh mục sẽ được cập nhật</b><small>Quản trị viên có thể tạo danh mục trong bảng điều khiển.</small></div>
+      </div>
+    </section>
+
+    <section class="membership section-wrap" id="membership">
+      <div class="membership-glow"></div><div class="eyebrow"><span class="eyebrow-line"></span> THE INNER CIRCLE</div>
+      <h2>Trải nghiệm nghe<br><em>theo cách của bạn.</em></h2>
+      <p>Tạo tài khoản để lưu lại hành trình nghe và tiếp tục chương truyện yêu thích trên thiết bị này.</p>
+      <button class="button button-gold" id="membershipJoin">Tạo tài khoản <span>↗</span></button>
+      <div class="membership-seal">VT<br><small>MEMBER</small></div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">V<span>T</span></span><span class="brand-name">VTIZEN <b>AUDIO</b><small>THE ART OF LISTENING</small></span></a>
+    <span>© <span id="year"></span> VTIZEN AUDIO. ALL RIGHTS RESERVED.</span>
+    <button class="admin-link" id="adminOpen">ADMIN ACCESS</button>
+  </footer>
+
+  <div class="mobile-menu" id="mobileMenu"><a href="#home">Trang chủ</a><a href="#catalog">Khám phá</a><a href="#categories">Danh mục</a><a href="#membership">Hội viên</a><button id="mobileAccount">Tài khoản</button></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
