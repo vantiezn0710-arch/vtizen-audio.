@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
   const $ = (s, r=document) => r.querySelector(s);
@@ -17,6 +16,7 @@
   function closeModal() { $("#modalBackdrop").classList.remove("open"); $("#modalContent").innerHTML=""; }
   function slugId() { return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
   function coverHTML(story) { return story.cover ? `<img src="${esc(story.cover)}" alt="Bìa ${esc(story.title)}">` : "VT"; }
+
   function render() {
     const query=($("#catalogSearch")?.value||"").trim().toLowerCase();
     let stories=state.data.stories.filter(s=>(state.filter==="all"||s.category===state.filter)&&(!query||s.title.toLowerCase().includes(query)));
@@ -29,7 +29,9 @@
     $("#year").textContent=new Date().getFullYear();
     $("#accountLabel").textContent=state.user?state.user.name:"Tài khoản";
   }
+
   function categoryName(id) { return state.data.categories.find(c=>c.id===id)?.name||"Chưa phân loại"; }
+
   function accountModal() {
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> YOUR VTIZEN SPACE</div><h2 id="modalTitle">Tài khoản <em>của bạn</em></h2>
       <div class="tabs"><button class="tab active" data-auth="login">Đăng nhập</button><button class="tab" data-auth="register">Tạo tài khoản</button></div>
@@ -43,6 +45,7 @@
       state.user={email:u.email,name:u.name};closeModal();render();toast("Xin chào "+u.name+"!");
     };
   }
+
   function storyModal(id) {
     const s=state.data.stories.find(x=>x.id===id);if(!s)return;
     state.currentStory=id;
@@ -52,6 +55,7 @@
       ${chapters.length?chapters.map(ch=>`<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #29251e;padding:13px 0"><span style="font-size:11px;color:#ccc">Chương ${ch.number}: ${esc(ch.title)}</span><button class="button-outline" data-play="${esc(ch.id)}">▶ Nghe</button></div>`).join(""):`<p>Truyện chưa có chương.</p>`}`,true);
     $$("[data-play]").forEach(b=>b.onclick=()=>playChapter(s.id,b.dataset.play));
   }
+
   function playChapter(storyId,chapterId) {
     const s=state.data.stories.find(x=>x.id===storyId),ch=s?.chapters?.find(x=>x.id===chapterId);
     if(!ch?.audio){toast("Chương này chưa có đường dẫn audio.");return;}
@@ -60,15 +64,18 @@
     let bar=$("#playerBar");if(!bar){bar=document.createElement("div");bar.id="playerBar";bar.className="player-bar";bar.innerHTML=`<div class="player-title" id="playerTitle"></div><audio id="playerAudio" controls></audio>`;document.body.appendChild(bar);}
     const p=$("#playerAudio");p.src=ch.audio;p.play().catch(()=>{});$("#playerTitle").innerHTML=`${esc(s.title)}<small>Chương ${ch.number}: ${esc(ch.title)}</small>`;bar.classList.add("visible");closeModal();
   }
+
   function adminLogin() {
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> CONTROL ROOM</div><h2>Quản trị <em>VTIZEN</em></h2><p>Đây là khóa quản trị cục bộ cho bản demo trên trình duyệt. Hãy đổi mã trước khi sử dụng riêng tư.</p><form class="form-stack" id="adminLogin"><label>Mã quản trị<input name="pin" type="password" required placeholder="Nhập mã quản trị"></label><button class="button button-gold">Mở bảng điều khiển ↗</button></form><p class="tiny-note">Mã mặc định bản demo: <b>VTIZEN2026</b>. Không dùng cơ chế này cho dữ liệu thật hoặc website công khai.</p>`);
     $("#adminLogin").onsubmit=e=>{e.preventDefault();if(new FormData(e.currentTarget).get("pin")!=="VTIZEN2026")return toast("Mã quản trị không đúng.");adminDashboard();};
   }
+
   function adminDashboard() {
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> VTIZEN AUDIO / ADMIN</div><h2>Bảng điều <em>khiển</em></h2><div class="admin-layout"><aside class="admin-side"><button class="active" data-admin-tab="stories">Quản lý truyện</button><button data-admin-tab="categories">Danh mục</button><button data-admin-tab="settings">Cài đặt</button></aside><div class="admin-main" id="adminMain"></div></div>`,true);
     $$("[data-admin-tab]").forEach(b=>b.onclick=()=>{state.adminTab=b.dataset.adminTab;$$("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===b));renderAdminTab();});
     renderAdminTab();
   }
+
   function renderAdminTab() {
     const main=$("#adminMain");if(!main)return;
     if(state.adminTab==="stories"){
@@ -88,6 +95,7 @@
       $("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.stories)||!Array.isArray(d.categories))throw 0;state.data=d;save();render();renderAdminTab();toast("Đã nhập dữ liệu.");}catch{toast("Tệp JSON không hợp lệ.");}};
     }
   }
+
   function storyForm(id) {
     const old=state.data.stories.find(s=>s.id===id),s=old||{title:"",description:"",cover:"",category:"",chapters:[]};
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> CONTENT MANAGEMENT</div><h2>${old?"Chỉnh sửa":"Thêm"} <em>truyện</em></h2><form class="form-stack" id="storyForm">
@@ -96,17 +104,20 @@
     $("#storyForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget),obj={...s,title:String(fd.get("title")).trim(),description:String(fd.get("description")).trim(),cover:String(fd.get("cover")).trim(),category:String(fd.get("category")),id:old?s.id:slugId(),updated:Date.now()};if(old)Object.assign(old,obj);else state.data.stories.push(obj);save();render();toast("Đã lưu truyện.");adminDashboard();};
     if(old)$("#manageChapters").onclick=()=>chapterManager(old.id);
   }
+
   function chapterManager(id) {
     const s=state.data.stories.find(x=>x.id===id);if(!s)return;s.chapters=s.chapters||[];
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> CHAPTER MANAGEMENT</div><h2>Chương <em>truyện</em></h2><p>${esc(s.title)}</p><div id="chapterList">${s.chapters.sort((a,b)=>a.number-b.number).map(ch=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #29251e;padding:10px 0;font-size:10px"><span>Ch. ${ch.number} — ${esc(ch.title)}</span><button class="table-action" data-del-ch="${ch.id}">Xóa</button></div>`).join("")||'<p class="tiny-note">Chưa có chương.</p>'}</div><form class="form-stack" id="chapterForm" style="margin-top:18px"><label>Số chương<input name="number" type="number" min="1" required></label><label>Tên chương<input name="title" required></label><label>Đường dẫn audio (MP3/MP4 audio)<input name="audio" type="url" required placeholder="https://..."></label><button class="button button-gold">Thêm chương ↗</button></form><p class="tiny-note">Dùng đường dẫn tệp audio có quyền truy cập công khai. Bản demo chưa có chức năng tải tệp lên máy chủ.</p>`);
     $("#chapterForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);s.chapters.push({id:slugId(),number:Number(fd.get("number")),title:String(fd.get("title")).trim(),audio:String(fd.get("audio")).trim()});save();chapterManager(id);};
     $$("[data-del-ch]").forEach(b=>b.onclick=()=>{s.chapters=s.chapters.filter(ch=>ch.id!==b.dataset.delCh);save();chapterManager(id);});
   }
+
   function categoryForm(id) {
     const old=state.data.categories.find(c=>c.id===id),c=old||{name:"",description:""};
     openModal(`<div class="eyebrow"><span class="eyebrow-line"></span> LIBRARY STRUCTURE</div><h2>Danh <em>mục</em></h2><form class="form-stack" id="categoryForm"><label>Tên danh mục<input name="name" required value="${esc(c.name)}"></label><label>Mô tả<textarea name="description">${esc(c.description)}</textarea></label><button class="button button-gold">Lưu danh mục ↗</button></form>`);
     $("#categoryForm").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget),obj={id:old?old.id:slugId(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim()};if(old)Object.assign(old,obj);else state.data.categories.push(obj);save();render();adminDashboard();toast("Đã lưu danh mục.");};
   }
+
   $("#modalClose").onclick=closeModal;$("#modalBackdrop").onclick=e=>{if(e.target===$("#modalBackdrop"))closeModal();};
   $("#accountOpen").onclick=accountModal;$("#membershipJoin").onclick=accountModal;$("#mobileAccount").onclick=accountModal;
   $("#adminOpen").onclick=adminLogin;$("#searchOpen").onclick=()=>{document.querySelector("#catalog").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#catalogSearch").focus(),450);};
